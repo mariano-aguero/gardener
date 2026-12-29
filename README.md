@@ -1,0 +1,110 @@
+![gardener: finds the weeds AI leaves in your code](docs/assets/banner.png)
+
+# gardener
+
+[![ci](https://github.com/mariano-aguero/gardener/actions/workflows/ci.yml/badge.svg)](https://github.com/mariano-aguero/gardener/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-%E2%89%A53.10-3776AB?logo=python&logoColor=white)
+![dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
+![typescript](https://img.shields.io/badge/TypeScript-supported-3178C6?logo=typescript&logoColor=white)
+![javascript](https://img.shields.io/badge/JavaScript-supported-F7DF1E?logo=javascript&logoColor=black)
+![claude code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
+
+A plugin for AI coding agents that finds and removes the weeds AI leaves in your code.
+
+A weed is code that says or proves nothing: a comment that repeats the line below, a test that passes when the code is broken, an error that nobody hears about. Agents copy what they find in a project, so the ones that stay spread.
+
+## Quick start
+
+Needs Python 3.10 or later. Inside Claude Code:
+
+```
+/plugin marketplace add mariano-aguero/gardener
+/plugin install gardener@gardener
+```
+
+Then, in your project:
+
+```
+/gardener:gardener --since main        only the files you changed
+/gardener:gardener src/payments        one folder
+/gardener:gardener                     the whole project, in parts
+```
+
+It runs only when you ask, and it changes nothing before you choose.
+
+## Example
+
+This test passes:
+
+```ts
+test("total adds the tax", () => {
+  assert.equal(total(items), Math.round(subtotal(items) * (1 + VAT)))
+})
+```
+
+It also passes with the wrong tax, because the expected value uses the same `VAT` as the code. gardener reports it, and if you accept, it writes the number:
+
+```ts
+test("total adds the tax", () => {
+  assert.equal(total(items), 2823)
+})
+```
+
+Then it breaks `VAT` on purpose to check that the old test passes and the new one fails.
+
+## How it works
+
+1. **Choose.** A Python script orders the files and marks lines that look suspicious. It only reads.
+2. **Read.** The agent reads those files whole, about 4,000 lines at a time, and decides with the rules of your project in hand.
+3. **Show.** You get a numbered list: where it is, what is wrong and the fix. Then it stops.
+4. **Fix.** It fixes what you chose, one by one, and runs your checks after each. What breaks a check is undone.
+5. **Keep it out.** When a kind of weed repeats, it proposes a type, a lint rule or a test that fails on new ones.
+
+It does not commit unless you ask.
+
+## What it looks for
+
+| | Weeds |
+|---|---|
+| **Comments** | Repeat the code, contradict it, tell its history, excuse a workaround, or keep old code |
+| **Tests** | Check nothing, do not check what their name says, compare a value with itself, test their own mock, or compute the expected value with the code under test |
+| **Code** | Hidden errors, conditions that never change, cases that cannot happen, casts that turn the type check off, copied functions, code that nothing uses, and abstractions that nobody needs |
+
+The full list, with what is not a weed in each case, is in [the skill](skills/gardener/SKILL.md).
+
+## How well it works
+
+Measured on six public projects.
+
+| Question | Result |
+|---|---|
+| When it reports a weed, is it one? | A person agreed with 52 of 52, in the [first](docs/trials/2026-12-29.md) and [second](docs/trials/2026-12-29-second.md) trials |
+| How much does it find? | [About half](docs/trials/2026-12-29-missed.md) of what a separate reading of the same files found |
+
+The first result comes from an earlier version that judged only the marked lines. The current one reads whole files and finds more, and nobody has marked its findings yet.
+
+## Limits
+
+- It misses weeds. A second run on the same files can find others.
+- It reads a lot: 25 files took between 250,000 and 300,000 tokens. Start with `--since` or one folder.
+- The fixes were tried only on a small sample project.
+- TypeScript and JavaScript only.
+
+## Development
+
+Needs [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run pytest
+uv run mypy
+uv run ruff check
+```
+
+To try a local copy in Claude Code: `claude --plugin-dir path/to/gardener`.
+
+To see what the script lists, without an agent:
+
+```bash
+python3 skills/gardener/scripts/files.py path/to/project --since main
+```

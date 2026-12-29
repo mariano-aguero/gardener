@@ -1,0 +1,30 @@
+[project]
+name = "gardener"
+version = "0.1.0"
+description = "Finds, with an agent, the weeds that AI leaves in code"
+requires-python = ">=3.10"
+
+[dependency-groups]
+dev = ["mypy==2.5.0", "pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.uv]
+package = false
+# Only versions published at least 7 days ago, so a hijacked release is
+# likely to be found before it gets here.
+exclude-newer = "7 days"
+
+[tool.mypy]
+strict = true
+files = ["skills", "tests"]
+mypy_path = "skills/gardener/scripts"
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+pythonpath = ["skills/gardener/scripts"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["old"]
+lint.select = ["E", "F", "I", "B", "UP", "SIM"]
+lint.ignore = ["B905", "SIM905"]

@@ -1,0 +1,12 @@
+{
+  "name": "gardener",
+  "description": "Find and remove the weeds that AI leaves in code",
+  "owner": { "name": "Mariano Aguero" },
+  "plugins": [
+    {
+      "name": "gardener",
+      "source": "./",
+      "description": "Find and remove the weeds that AI leaves in TypeScript and JavaScript code"
+    }
+  ]
+}

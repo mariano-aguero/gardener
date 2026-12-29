@@ -1,0 +1,9 @@
+.DS_Store
+.aider*
+.claude/
+.cursor/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/

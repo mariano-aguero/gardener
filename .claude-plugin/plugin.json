@@ -1,0 +1,5 @@
+{
+  "name": "gardener",
+  "version": "0.1.0",
+  "description": "Find and remove the weeds that AI leaves in TypeScript and JavaScript code"
+}

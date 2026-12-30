@@ -58,7 +58,7 @@ Then it breaks `VAT` on purpose to check that the old test passes and the new on
 1. **Choose.** A Python script orders the files and marks lines that look suspicious. It only reads.
 2. **Read.** The agent reads those files whole, about 4,000 lines at a time, and decides with the rules of your project in hand.
 3. **Show.** You get a numbered list: where it is, what is wrong and the fix. Then it stops.
-4. **Fix.** It fixes what you chose, one by one, and runs your checks after each. What breaks a check is undone.
+4. **Fix.** It fixes what you chose, one by one, and runs your checks after each. It undoes a fix that breaks a check or makes the code harder to follow.
 5. **Keep it out.** When a kind of weed repeats, it proposes a type, a lint rule or a test that fails on new ones.
 
 It does not commit unless you ask.
@@ -75,12 +75,13 @@ The full list, with what is not a weed in each case, is in [the skill](skills/ga
 
 ## How well it works
 
-Measured on six public projects.
+The first two were measured on six public projects, and the last one on another project.
 
 | Question | Result |
 |---|---|
 | When it reports a weed, is it one? | A person agreed with 52 of 52, in the [first](docs/trials/2026-12-29.md) and [second](docs/trials/2026-12-29-second.md) trials |
 | How much does it find? | [About half](docs/trials/2026-12-29-missed.md) of what a separate reading of the same files found |
+| Do the fixes break anything? | [No](docs/trials/2026-12-29-fixes.md): 23 fixes in one project, and all its checks pass. One of them made the code harder to read |
 
 The first result comes from an earlier version that judged only the marked lines. The current one reads whole files and finds more, and nobody has marked its findings yet.
 
@@ -88,7 +89,7 @@ The first result comes from an earlier version that judged only the marked lines
 
 - It misses weeds. A second run on the same files can find others.
 - It reads a lot: 25 files took between 250,000 and 300,000 tokens. Start with `--since` or one folder.
-- The fixes were tried only on a small sample project.
+- The fixes were tried on one real project and a small sample.
 - TypeScript and JavaScript only.
 
 ## Development

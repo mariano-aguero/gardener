@@ -21,8 +21,9 @@ CI runs the same checks on Python 3.10, 3.12 and 3.14.
 ## Where things are
 
 - `skills/gardener/SKILL.md`: the steps the agent follows, and what is and is not a weed.
-- `skills/gardener/scripts/files.py`: orders the files and marks the hints.
-- `skills/gardener/scripts/lexer.py`: splits the code into tokens.
+- `skills/gardener/scripts/code_gardener/files.py`: orders the files and marks the hints.
+- `skills/gardener/scripts/code_gardener/lexer.py`: splits the code into tokens.
+- `skills/gardener/scripts/files.py`: runs the first one from the skill, without installing anything.
 - `tests/`: tests of the scripts.
 - `docs/trials/`: what was measured on public projects, and how.
 

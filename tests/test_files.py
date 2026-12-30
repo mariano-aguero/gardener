@@ -2,8 +2,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from files import Candidate, File, batch, changed_files, list_files, main, scan
-from lexer import tokenize
+from code_gardener.files import Candidate, File, batch, changed_files, list_files, main, scan
+from code_gardener.lexer import tokenize
 
 
 @pytest.fixture

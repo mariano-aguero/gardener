@@ -1,14 +1,15 @@
-![gardener: finds the weeds AI leaves in your code](docs/assets/banner.png)
+![gardener: finds the weeds AI leaves in your code](https://raw.githubusercontent.com/mariano-aguero/gardener/main/docs/assets/banner.png)
 
 # gardener
 
 [![ci](https://github.com/mariano-aguero/gardener/actions/workflows/ci.yml/badge.svg)](https://github.com/mariano-aguero/gardener/actions/workflows/ci.yml)
+[![pypi](https://img.shields.io/pypi/v/code-gardener)](https://pypi.org/project/code-gardener/)
 ![python](https://img.shields.io/badge/python-%E2%89%A53.10-3776AB?logo=python&logoColor=white)
 ![dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 ![typescript](https://img.shields.io/badge/TypeScript-supported-3178C6?logo=typescript&logoColor=white)
 ![javascript](https://img.shields.io/badge/JavaScript-supported-F7DF1E?logo=javascript&logoColor=black)
 ![claude code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
-[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/mariano-aguero/gardener/blob/main/LICENSE)
 
 A plugin for AI coding agents that finds and removes the weeds AI leaves in your code.
 
@@ -32,6 +33,17 @@ Then, in your project:
 ```
 
 It runs only when you ask, and it changes nothing before you choose.
+
+### As a command
+
+The script that chooses the files also works alone. It uses no agent and no model, and it only reads:
+
+```bash
+uv tool install code-gardener
+gardener path/to/project --since main
+```
+
+It lists which files to read first and marks lines that look suspicious. Most weeds have no mark, so finding them still takes a reader.
 
 ## Example
 
@@ -71,7 +83,7 @@ It does not commit unless you ask.
 | **Tests** | Check nothing, do not check what their name says, compare a value with itself, test their own mock, or compute the expected value with the code under test |
 | **Code** | Hidden errors, conditions that never change, cases that cannot happen, casts that turn the type check off, copied functions, code that nothing uses, and abstractions that nobody needs |
 
-The full list, with what is not a weed in each case, is in [the skill](skills/gardener/SKILL.md).
+The full list, with what is not a weed in each case, is in [the skill](https://github.com/mariano-aguero/gardener/blob/main/skills/gardener/SKILL.md).
 
 ## How well it works
 
@@ -79,9 +91,9 @@ The first two were measured on six public projects, and the last one on another 
 
 | Question | Result |
 |---|---|
-| When it reports a weed, is it one? | A person agreed with 52 of 52, in the [first](docs/trials/2026-12-29.md) and [second](docs/trials/2026-12-29-second.md) trials |
-| How much does it find? | [About half](docs/trials/2026-12-29-missed.md) of what a separate reading of the same files found |
-| Do the fixes break anything? | [No](docs/trials/2026-12-29-fixes.md): 23 fixes in one project, and all its checks pass. One of them made the code harder to read |
+| When it reports a weed, is it one? | A person agreed with 52 of 52, in the [first](https://github.com/mariano-aguero/gardener/blob/main/docs/trials/2026-12-29.md) and [second](https://github.com/mariano-aguero/gardener/blob/main/docs/trials/2026-12-29-second.md) trials |
+| How much does it find? | [About half](https://github.com/mariano-aguero/gardener/blob/main/docs/trials/2026-12-29-missed.md) of what a separate reading of the same files found |
+| Do the fixes break anything? | [No](https://github.com/mariano-aguero/gardener/blob/main/docs/trials/2026-12-29-fixes.md): 23 fixes in one project, and all its checks pass. One of them made the code harder to read |
 
 The first result comes from an earlier version that judged only the marked lines. The current one reads whole files and finds more, and nobody has marked its findings yet.
 
@@ -105,16 +117,11 @@ uv run ruff check
 
 To try a local copy in Claude Code: `claude --plugin-dir path/to/gardener`.
 
-To see what the script lists, without an agent:
-
-```bash
-python3 skills/gardener/scripts/files.py path/to/project --since main
-```
 
 ## Contributing
 
-Report a [wrong finding or a missed weed](https://github.com/mariano-aguero/gardener/issues/new/choose): those help the most. To change the code, read [CONTRIBUTING.md](CONTRIBUTING.md). For a security problem, read [SECURITY.md](SECURITY.md).
+Report a [wrong finding or a missed weed](https://github.com/mariano-aguero/gardener/issues/new/choose): those help the most. To change the code, read [CONTRIBUTING.md](https://github.com/mariano-aguero/gardener/blob/main/CONTRIBUTING.md). For a security problem, read [SECURITY.md](https://github.com/mariano-aguero/gardener/blob/main/SECURITY.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/mariano-aguero/gardener/blob/main/LICENSE)

@@ -19,6 +19,7 @@ jobs:
         run: |
           grep -qx "version = \"${GITHUB_REF_NAME#v}\"" pyproject.toml
           grep -q "\"version\": \"${GITHUB_REF_NAME#v}\"" .claude-plugin/plugin.json
+          grep -q "\"version\": \"${GITHUB_REF_NAME#v}\"" gemini-extension.json
       - run: uv build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

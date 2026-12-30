@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-23T02:28:21.972859Z"
+exclude-newer = "2026-12-23T11:52:07.180449Z"
 exclude-newer-span = "P7D"
 
 [[package]]
@@ -76,7 +76,7 @@ wheels = [
 
 [[package]]
 name = "code-gardener"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "." }
 
 [package.dev-dependencies]

@@ -1,0 +1,28 @@
+name: Bug
+description: The script fails, or a fix broke something
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it
+      description: The command or the request, and a small example of the code if it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Remove private code and paths.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version, agent, Python and system
+      placeholder: gardener 0.1.0, name of the agent, Python 3.12, macOS

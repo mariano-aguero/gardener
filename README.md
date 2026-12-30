@@ -110,6 +110,10 @@ To see what the script lists, without an agent:
 python3 skills/gardener/scripts/files.py path/to/project --since main
 ```
 
+## Contributing
+
+Report a [wrong finding or a missed weed](https://github.com/mariano-aguero/gardener/issues/new/choose): those help the most. To change the code, read [CONTRIBUTING.md](CONTRIBUTING.md). For a security problem, read [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](LICENSE)

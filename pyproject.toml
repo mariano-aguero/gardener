@@ -2,6 +2,7 @@
 name = "gardener"
 version = "0.1.0"
 description = "Finds, with an agent, the weeds that AI leaves in code"
+license = "MIT"
 requires-python = ">=3.10"
 
 [dependency-groups]

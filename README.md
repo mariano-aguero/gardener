@@ -8,6 +8,7 @@
 ![typescript](https://img.shields.io/badge/TypeScript-supported-3178C6?logo=typescript&logoColor=white)
 ![javascript](https://img.shields.io/badge/JavaScript-supported-F7DF1E?logo=javascript&logoColor=black)
 ![claude code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A plugin for AI coding agents that finds and removes the weeds AI leaves in your code.
 
@@ -108,3 +109,7 @@ To see what the script lists, without an agent:
 ```bash
 python3 skills/gardener/scripts/files.py path/to/project --since main
 ```
+
+## License
+
+[MIT](LICENSE)

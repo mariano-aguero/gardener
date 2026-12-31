@@ -8,7 +8,7 @@
 ![dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 ![typescript](https://img.shields.io/badge/TypeScript-supported-3178C6?logo=typescript&logoColor=white)
 ![javascript](https://img.shields.io/badge/JavaScript-supported-F7DF1E?logo=javascript&logoColor=black)
-![claude code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
+[![agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Copilot%20%7C%20Gemini-7c3aed)](#quick-start)
 [![license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/mariano-aguero/gardener/blob/main/LICENSE)
 
 A plugin for AI coding agents that finds and removes the weeds AI leaves in your code.
@@ -17,22 +17,34 @@ A weed is code that says or proves nothing: a comment that repeats the line belo
 
 ## Quick start
 
-Needs Python 3.10 or later. Inside Claude Code:
+Needs Python 3.10 or later. Install it in your agent:
+
+| Agent | Install |
+|---|---|
+| Claude Code | `/plugin marketplace add mariano-aguero/gardener`<br>`/plugin install gardener@gardener` |
+| Codex | `codex plugin marketplace add mariano-aguero/gardener`<br>`codex plugin add gardener@gardener` |
+| GitHub Copilot CLI | `copilot plugin marketplace add mariano-aguero/gardener`<br>`copilot plugin install gardener@gardener` |
+| Gemini CLI | `gemini extensions install https://github.com/mariano-aguero/gardener` |
+| Cursor, OpenCode and others | `npx skills add mariano-aguero/gardener` |
+
+Then call it in your project:
+
+| Agent | Call |
+|---|---|
+| Claude Code | `/gardener:gardener` |
+| Codex | `$gardener:gardener` |
+| Copilot CLI, Gemini CLI, Cursor | `/gardener` |
+| OpenCode | `@gardener` |
+
+After the name, say what to read:
 
 ```
-/plugin marketplace add mariano-aguero/gardener
-/plugin install gardener@gardener
+/gardener --since main        only the files you changed
+/gardener src/payments        one folder
+/gardener                     the whole project, in parts
 ```
 
-Then, in your project:
-
-```
-/gardener:gardener --since main        only the files you changed
-/gardener:gardener src/payments        one folder
-/gardener:gardener                     the whole project, in parts
-```
-
-It runs only when you ask, and it changes nothing before you choose.
+It runs only when you ask, and it changes nothing before you choose. Gemini CLI has no setting for the first part, so there the agent may offer to run it, and asks you before it does.
 
 ### As a command
 
@@ -102,6 +114,7 @@ The first result comes from an earlier version that judged only the marked lines
 - It misses weeds. A second run on the same files can find others.
 - It reads a lot: 25 files took between 250,000 and 300,000 tokens. Start with `--since` or one folder.
 - The fixes were tried on one real project and a small sample.
+- All the trials ran in Claude Code. In Codex, Copilot CLI, Gemini CLI and `npx skills` only the install was tried, not a whole run.
 - TypeScript and JavaScript only.
 
 ## Development
@@ -116,7 +129,6 @@ uv run ruff check
 ```
 
 To try a local copy in Claude Code: `claude --plugin-dir path/to/gardener`.
-
 
 ## Contributing
 

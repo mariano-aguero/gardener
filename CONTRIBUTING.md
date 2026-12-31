@@ -21,6 +21,8 @@ CI runs the same checks on Python 3.10, 3.12 and 3.14.
 ## Where things are
 
 - `skills/gardener/SKILL.md`: the steps the agent follows, and what is and is not a weed.
+- `skills/gardener/agents/openai.yaml`: tells Codex to run the skill only when the person asks. Claude Code, Copilot CLI, Cursor and OpenCode read that from `SKILL.md`.
+- `gemini-extension.json`: lets Gemini CLI install it.
 - `skills/gardener/scripts/code_gardener/files.py`: orders the files and marks the hints.
 - `skills/gardener/scripts/code_gardener/lexer.py`: splits the code into tokens.
 - `skills/gardener/scripts/files.py`: runs the first one from the skill, without installing anything.
